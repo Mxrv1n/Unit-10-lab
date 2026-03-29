@@ -42,6 +42,37 @@ class WordAnalyzer:
         for word in frequencies_sorted:
             print(f"{word}:: {self.__frequencies[word]}")
 
+def main():
+    while True:
+        print("---Word Analyzer---")
+        options = {
+            '1' :'monte_cristo.txt',
+            '2' : 'princess_mars.txt', 
+            '3' : 'Tarzan.txt', 
+            '4' : 'treasure_island.txt'
+        }
+        selection = input("Select a file to analyze:" \
+        "\n1. Monte Cristo" \
+        "\n2. Princess Mars" \
+        "\n3. Tarzan" \
+        "\n4. Treasure Island" \
+        "\nEnter your choice (1-4): ")
+        if selection in options.keys():
 
+            print("Analyzing file...")
 
+            analyzer = WordAnalyzer(options[selection])
 
+            if analyzer.process_file():
+                analyzer.print_report()
+                again = input("Do you want to analyze another file? (y/n): ")
+                if again.lower() != 'y':
+                    print("Goodbye!")
+                    break
+
+        else:
+            input("Invalid selection. Please press enter to return to the menu.")
+            continue
+
+        
+if __name__ == "__main__":    main()
